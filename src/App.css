@@ -1,0 +1,143 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1b2a4a, #0b1220 70%);
+  color: #f5f5f5;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 500px;
+  height: 2300px;
+  background-image: url('/tree.jpg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  pointer-events: none; /* чтобы не мешала кликам */
+  z-index: 1;
+  opacity: 1.9; /* по желанию — чуть приглушить */
+}
+
+.app {
+  max-width: 600px;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 4.0rem;
+  margin-bottom: 30px;
+  color: #ffd166;
+  text-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+}
+
+p {
+  font-family: 'Caveat', cursive;
+  font-size: 2.5rem;        /* было 1.2–1.5, стало крупнее */
+  line-height: 1.35;      /* чуть плотнее, чтобы абзац не «расползался» */
+  margin-bottom: 30px;
+}
+
+button {
+  background: #1f6feb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 1.4rem;
+  margin: 6px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+button:hover {
+  background: #388bff;
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* чтобы снежинки не мешали кликам */
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: white;
+  opacity: 0.8;
+  font-size: 2.2rem;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Разные скорости и позиции для снежинок */
+.snowflake:nth-child(odd) {
+  animation-duration: 8s;
+  left: 10%;
+}
+
+.snowflake:nth-child(even) {
+  animation-duration: 12s;
+  left: 70%;
+}
+
+.snowflake:nth-child(3n) {
+  animation-duration: 10s;
+  left: 40%;
+  font-size: 0.9rem;
+}
+
+.snowflake:nth-child(5n) {
+  animation-duration: 14s;
+  left: 85%;
+  font-size: 1.5rem;
+}
+
+.music-panel {
+  position: fixed;
+  top: 50px;
+  right: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 6px 12px;
+  z-index: 10;
+}
+
+.music-panel button {
+  margin: 0; /* убираем общий margin у кнопок, чтобы не разъезжалось */
+  min-width: max-content;
+}
+
+.music-panel button {
+  margin: 0;
+  font-size: 1.2rem;   /* ← размер именно для кнопки музыки */
+  padding: 6px 12px;    /* ← и отступы поменьше */
+}
