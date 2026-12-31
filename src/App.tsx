@@ -1,6 +1,16 @@
 import './App.css'
 import { useState, useRef, useEffect } from 'react'
 
+interface Option {
+  label: string
+  next: string
+  drink?: boolean
+}
+
+interface Scene {
+  text: string
+  options: Option[]
+}
 
 const scenes: Record<string, Scene> = {
   start: {
@@ -231,7 +241,7 @@ export const App = () => {
         </div>
         <h1>Новогодний променад</h1>
 
-        <audio ref={audioRef} src="/winter.mp3" loop/>
+        <audio ref={audioRef} src={`${import.meta.env.BASE_URL}winter.mp3`} loop/>
         <div className="music-panel">
           <button onClick={toggleMusic}>
             {isMusicOn ? '🔇 Выключить музыку' : '🎵 Включить музыку'}
